@@ -1,0 +1,182 @@
+.composer-wrap {
+  padding: 12px 24px 10px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.composer {
+  position: relative;
+  border: 1px solid #dedfe0;
+  border-radius: 24px;
+  padding: 3px;
+  box-shadow: 0 2px 6px #00000006;
+}
+.composer:focus-within {
+  border-color: #b7bcb9;
+  box-shadow: 0 2px 8px #00000008;
+}
+.composer textarea {
+  display: block;
+  min-height: 44px;
+  max-height: 176px;
+  padding: 12px 48px 12px 112px;
+  font-size: 14px;
+  line-height: 20px;
+  width: 100%;
+  border-radius: 22px;
+}
+.composer-toolbar {
+  padding: 0;
+}
+.composer-toolbar > div {
+  gap: 0;
+}
+.composer-toolbar > div > .icon-button {
+  position: absolute;
+  left: 9px;
+  bottom: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f5f5f5;
+}
+.composer-options {
+  position: absolute;
+  left: 43px;
+  bottom: 10px;
+}
+.composer .task-background {
+  position: absolute;
+  left: 76px;
+  bottom: 10px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.composer-options > summary,
+.composer .task-background > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  margin: 0;
+  color: #7c827e;
+  position: relative;
+}
+.composer-options > summary::-webkit-details-marker,
+.composer .task-background > summary::-webkit-details-marker {
+  display: none;
+}
+.composer-options > summary:hover,
+.composer .task-background > summary:hover {
+  background: #f1f2f1;
+}
+.composer-popover {
+  position: absolute;
+  bottom: 42px;
+  left: 0;
+  width: min(380px, calc(100vw - 115px));
+  padding: 18px;
+  border: 1px solid #e5e6e5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 28px #00000014;
+  z-index: 20;
+  max-height: 52vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.task-background .composer-popover {
+  left: -68px;
+}
+.composer-popover .field {
+  margin: 0;
+}
+.composer-popover strong {
+  font-size: 13px;
+}
+.composer-toolbar .composer-popover select {
+  width: 100%;
+  max-width: 100%;
+  font-size: 13px;
+  padding: 8px;
+}
+.composer .send-button {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #303632;
+}
+.composer .send-button:disabled {
+  background: #eaedeb;
+  color: #b4b9b5;
+}
+.composer-note {
+  margin: 6px 8px 0;
+  min-height: 12px;
+  font-size: 10px;
+}
+.configured-dot {
+  width: 5px;
+  height: 5px;
+  background: #3b8060;
+  border-radius: 50%;
+  position: absolute;
+  right: 3px;
+  top: 3px;
+}
+.history-pagination {
+  text-align: center;
+  margin: 0 0 24px;
+}
+.composer-options > summary:focus-visible,
+.composer .task-background > summary:focus-visible {
+  outline: 2px solid #8eaa98;
+  outline-offset: 2px;
+}
+.reasoning-advanced {
+  margin: -10px 0 20px;
+  font-size: 12px;
+  color: #747e77;
+}
+.reasoning-advanced .field {
+  margin-top: 12px;
+}
+.weekday-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #e1e5e1;
+  border-radius: 10px;
+}
+.weekday-picker label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.weekday-picker input {
+  width: auto;
+}
+@media (max-width: 650px) {
+  .composer-wrap {
+    padding: 8px 12px;
+  }
+  .composer-popover {
+    width: min(340px, calc(100vw - 60px));
+    left: -30px;
+  }
+  .task-background .composer-popover {
+    left: -65px;
+  }
+}

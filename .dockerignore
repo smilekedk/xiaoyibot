@@ -1,0 +1,13 @@
+node_modules
+release
+test-output
+.local
+.cloud
+.git
+.codex
+.agents
+*.env
+**/credentials.json
+**/.vault-key
+**/*.pem
+**/*.key

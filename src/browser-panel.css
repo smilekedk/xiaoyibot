@@ -1,0 +1,119 @@
+.browser-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 100px;
+  z-index: 25;
+  width: min(600px, calc(100vw - 48px));
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+  background: #fff;
+  color: #29372f;
+  border: 1px solid #dfe4e1;
+  border-radius: 15px;
+  box-shadow: 0 12px 50px #162c3126;
+}
+.browser-panel.expanded {
+  width: min(1080px, calc(100vw - 48px));
+}
+.browser-panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  border-bottom: 1px solid #edf0ee;
+}
+.browser-panel-heading strong {
+  font-size: 14px;
+}
+.browser-panel-heading > span {
+  margin-right: auto;
+  font-size: 11px;
+  color: #758176;
+}
+.browser-page-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px 5px;
+  font-size: 12px;
+}
+.browser-page-picker select {
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  padding: 7px;
+  border: 1px solid #e3e7e4;
+  border-radius: 7px;
+  background: #fafbf9;
+}
+.browser-page-owner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  padding: 7px 15px;
+}
+.browser-page-owner strong {
+  white-space: nowrap;
+}
+.browser-page-owner span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #6c7770;
+}
+.browser-page-url {
+  margin: 0 15px 10px;
+  padding: 6px 9px;
+  background: #f4f6f5;
+  border-radius: 5px;
+  font-size: 11px;
+  color: #65706a;
+  overflow-wrap: anywhere;
+  max-height: 70px;
+  overflow: auto;
+  user-select: text;
+}
+.browser-page-viewport {
+  background: #eef1f2;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+}
+.browser-page-viewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: max(180px, calc(100vh - 390px));
+  object-fit: contain;
+}
+.browser-page-viewport p {
+  font-size: 13px;
+  padding: 24px;
+  color: #61706a;
+}
+.browser-panel footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 15px;
+  font-size: 11px;
+  color: #6c7770;
+}
+.browser-panel-hint {
+  padding: 10px 15px;
+  border-top: 1px solid #edf0ee;
+  font-size: 11px;
+  color: #7a857d;
+}
+.browser-panel-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+  color: #7a857d;
+  font-size: 13px;
+}
+.browser-panel-empty p {
+  margin: 0;
+}

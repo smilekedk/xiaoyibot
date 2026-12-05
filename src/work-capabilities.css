@@ -1,0 +1,36 @@
+.work-capabilities {
+  border: 1px solid var(--line, #dce5dc);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0 20px;
+}
+.work-capabilities legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.work-capabilities .hint {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+.work-capabilities-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.work-capabilities-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.work-capabilities-options input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.work-capabilities > label {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}

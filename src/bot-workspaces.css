@@ -1,0 +1,127 @@
+.bot-workspace {
+  margin: 6px 0 12px;
+}
+.bot-workspace-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 10px;
+}
+.bot-workspace-heading:hover {
+  background: rgba(0, 0, 0, 0.035);
+}
+.bot-workspace-title {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0 3px;
+  color: inherit;
+}
+.bot-workspace-title strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.bot-workspace-title small {
+  display: block;
+  font-size: 11px;
+  color: #747a75;
+  margin-top: 3px;
+}
+.bot-workspace-toggle,
+.bot-workspace-action {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #727972;
+  cursor: pointer;
+}
+.bot-workspace-toggle:hover,
+.bot-workspace-action:hover {
+  background: #e3e8e1;
+  color: #253e30;
+}
+.bot-workspace-members {
+  margin-left: 12px;
+  padding-left: 5px;
+  border-left: 1px solid #dfe4dc;
+}
+.bot-workspace-label {
+  padding: 15px 12px 6px;
+  color: #838983;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.bot-workspace-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: #f8f1df;
+  color: #725927;
+  font-size: 13px;
+  border-bottom: 1px solid #e7dcc2;
+}
+.bot-workspace-banner button {
+  flex-shrink: 0;
+  border: 1px solid #d3c39f;
+  border-radius: 8px;
+  background: white;
+  padding: 7px 12px;
+  color: inherit;
+}
+@media (max-width: 850px) {
+  .bot-workspace-heading {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .bot-workspace-title,
+  .bot-workspace-action,
+  .bot-workspace-label {
+    display: none;
+  }
+  .bot-workspace-members {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .bot-workspace-more {
+    display: grid;
+  }
+}
+.workspace-html {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+.workspace-html form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.workspace-html label {
+  display: grid;
+  gap: 4px;
+}
+.workspace-html label:first-child {
+  flex: 1;
+  min-width: 10em;
+}
+.workspace-html img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 0 0 1px #ddd;
+  cursor: pointer;
+}

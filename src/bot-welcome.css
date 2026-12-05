@@ -1,0 +1,345 @@
+.bot-welcome {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  padding: 48px 40px;
+  background: #fcfcfb;
+  color: #28322e;
+}
+.bot-welcome-content {
+  width: 100%;
+  max-width: 730px;
+  margin: auto;
+  text-align: center;
+}
+.bot-welcome-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.welcome-mascot {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 32px;
+  background: #fff;
+  border: 1px solid #eeedeb;
+  box-shadow: 0 7px 24px #252e2808;
+  transform: rotate(-4deg);
+}
+.welcome-mascot img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  transform: rotate(4deg);
+}
+.welcome-companion {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 19px;
+}
+.welcome-companion-left {
+  background: #f0ebfa;
+  transform: rotate(-12deg) translateY(13px);
+}
+.welcome-companion-right {
+  background: #e8f4ef;
+  transform: rotate(12deg) translateY(5px);
+}
+.welcome-companion .avatar {
+  width: 43px;
+  height: 43px;
+}
+.bot-welcome-eyebrow {
+  margin: 0 0 12px;
+  color: #7c847f;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.bot-welcome h1 {
+  margin: 0;
+  font-size: clamp(26px, 2.7vw, 36px);
+  font-weight: 650;
+  letter-spacing: -1px;
+  line-height: 1.4;
+}
+.bot-welcome-description {
+  margin: 14px 0 25px;
+  color: #7a827d;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.bot-welcome-create {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 47px;
+  padding: 12px 23px;
+  border: 1px solid #365d47;
+  border-radius: 12px;
+  background: #426b54;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 550;
+  box-shadow: 0 3px 8px #365d4712;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.bot-welcome-create:hover {
+  background: #365b47;
+  box-shadow: 0 4px 12px #365d4720;
+}
+.bot-welcome-starters {
+  margin-top: 44px;
+  text-align: left;
+}
+.bot-welcome-starters-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin: 0 2px 13px;
+  font-size: 12px;
+  color: #5c6760;
+}
+.bot-welcome-starters-heading span:last-child {
+  font-size: 11px;
+  color: #969d97;
+}
+.bot-welcome-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.bot-welcome-role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 21px 19px 19px;
+  text-align: left;
+  border: 1px solid #e7e9e5;
+  border-radius: 16px;
+  color: #354039;
+  background: #fff;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.bot-welcome-role:hover {
+  border-color: #aebfb3;
+  box-shadow: 0 5px 18px #253b2e09;
+  transform: translateY(-2px);
+}
+.welcome-role-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f2eff8;
+  color: #8569ae;
+  margin-bottom: 17px;
+}
+.role-webmaster {
+  color: #398475;
+  background: #ecf5f0;
+}
+.role-general {
+  color: #b67c50;
+  background: #faf1e7;
+}
+.bot-welcome-role strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.bot-welcome-role strong svg {
+  color: #acb5ae;
+}
+.bot-welcome-role > span:last-child {
+  color: #858d87;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.bot-welcome-footer {
+  margin-top: 24px;
+  color: #8a928c;
+  font-size: 11px;
+}
+.bot-welcome-footer p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.7;
+  margin: 0 0 10px;
+}
+.bot-welcome-footer p svg {
+  flex-shrink: 0;
+}
+.bot-welcome-footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 5px;
+  color: #677d6c;
+  background: transparent;
+  font-size: 11px;
+}
+.bot-welcome-footer button:hover {
+  background: #eef3ed;
+  color: #365b47;
+}
+.bot-welcome button:focus-visible {
+  outline: 2px solid #426b54;
+  outline-offset: 4px;
+}
+
+/* Keep identity first; the full avatar palette opens only when requested. */
+.modal.bot-setup-modal {
+  background: #fff;
+  border-color: #e6e9e5;
+  padding: 30px;
+}
+.bot-setup-modal .modal-heading {
+  margin-bottom: 26px;
+}
+.bot-setup-modal .modal-heading h2 {
+  color: #26352b;
+  font-weight: 650;
+  font-size: 23px;
+  margin-top: 0;
+}
+.bot-setup-modal .modal-heading p {
+  color: #858e86;
+  font-size: 12px;
+}
+.bot-setup-form > .form-grid:first-child {
+  gap: 20px;
+}
+.bot-setup-form .field > label {
+  font-size: 12px;
+  color: #536257;
+}
+.bot-setup-form .field input,
+.bot-setup-form .field select,
+.bot-setup-form .field textarea {
+  font-size: 13px;
+  border-color: #e1e6df;
+  background: #fff;
+}
+.bot-setup-form .field small {
+  color: #8a968b;
+  font-size: 11px;
+}
+.bot-setup-form > .bot-avatar-editor {
+  padding: 11px 14px;
+  border: 1px solid #edf0ea;
+  border-radius: 12px;
+  background: #fafbf8;
+  margin-bottom: 23px;
+}
+.bot-setup-form .instruction-presets {
+  background: #f7f9f5;
+  border-color: #e5ebe0;
+}
+.bot-setup-form > .form-actions {
+  background: #fff;
+  bottom: -30px;
+  padding: 16px 0 10px;
+}
+@media (max-height: 760px) and (min-width: 701px) {
+  .bot-welcome {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .bot-welcome-art {
+    height: 82px;
+    margin-bottom: 19px;
+  }
+  .welcome-mascot {
+    width: 82px;
+    height: 82px;
+    border-radius: 25px;
+  }
+  .welcome-mascot img {
+    width: 65px;
+    height: 65px;
+  }
+  .bot-welcome-starters {
+    margin-top: 30px;
+  }
+}
+@media (max-width: 1050px) {
+  .bot-welcome {
+    padding: 32px 24px;
+  }
+  .bot-welcome-role {
+    padding: 17px 14px;
+  }
+}
+@media (max-width: 700px) {
+  .bot-welcome {
+    padding: 28px 20px;
+  }
+  .bot-welcome-roles {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .bot-welcome-role {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 3px 13px;
+    padding: 15px;
+  }
+  .welcome-role-icon {
+    grid-row: span 2;
+    margin: 0;
+    align-self: center;
+  }
+  .bot-welcome-role strong {
+    margin: 0;
+  }
+  .bot-welcome-starters {
+    margin-top: 28px;
+  }
+  .bot-welcome-art {
+    margin-bottom: 20px;
+  }
+  .bot-welcome-footer p {
+    align-items: flex-start;
+  }
+  .bot-welcome-footer p svg {
+    margin-top: 2px;
+  }
+  .modal.bot-setup-modal {
+    padding: 22px;
+  }
+  .bot-setup-form > .form-actions {
+    bottom: -22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-welcome button {
+    transition: none;
+  }
+  .bot-welcome-role:hover {
+    transform: none;
+  }
+}

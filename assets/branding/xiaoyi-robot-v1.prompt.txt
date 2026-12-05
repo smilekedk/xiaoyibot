@@ -1,0 +1,10 @@
+Generated with the built-in image_gen tool; transparent_background=true.
+
+Use case: logo-brand.
+Asset type: A single original robot app icon for the Chinese local AI assistant application “小易 Bot”.
+Primary request: Create a friendly, intelligent robot head icon, polished and distinctive, suitable for a desktop app, sidebar avatar and taskbar.
+Composition: square 1:1 image, one centered front-facing robot head, filling roughly 80% of the canvas with clean breathing room. A rounded square head with small rounded side ear modules and one short simple antenna. Two large dark rounded eyes and a tiny confident curved smile. Keep the face extremely readable at small sizes.
+Style: refined minimal icon illustration, clean sculpted geometric forms, a subtle soft three-dimensional finish, broad simple shapes, smooth edges, restrained shading. Not a photo or a toy product mockup.
+Palette: deep forest green shell around #426B54, warm ivory face around #F8F9F2, a small sage green antenna accent. Strong contrast and a warm, capable personality matching a calm green productivity app.
+Background: genuine transparent alpha outside the robot; no square backdrop, no scene, no floor, no cast shadow beyond the silhouette.
+Constraints: only this one robot head, no body or hands, no text, no letters, no watermark, no extra symbols, no complex mechanical details, no neon effects. Deliver the finished icon itself, not a contact sheet or presentation.

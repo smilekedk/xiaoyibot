@@ -1,0 +1,3 @@
+{$XIAOYI_DOMAIN} {
+  reverse_proxy executor:43721
+}

@@ -1,0 +1,7 @@
+Generation mode: built-in image_gen; edit of xiaoyi-robot-v1.png; transparent background.
+
+Use case: precise-object-edit.
+Edit target: the provided existing green robot app icon for 小易 Bot.
+Change only the color palette of the robot from green to red. Replace the forest-green head shell and ear housings with a polished warm crimson red, main color around #F52845, with deeper burgundy-red shading. Change the pale green antenna sphere and ear accents to a soft coral-pink/red highlight palette. Change the subtle green reflections in the dark eyes and the green tint of the smile to neutral-dark/red-tinted reflections.
+Preserve exactly the same robot identity, front-facing pose, head and antenna geometry, proportions, large oval eyes, friendly smile, warm ivory face panel, lighting, materials, shading quality, composition and padding. Do not redesign, add objects, text, backdrop or extra details.
+Keep a genuinely transparent alpha background and smooth antialiased edges. Output one square finished app icon.

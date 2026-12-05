@@ -1,0 +1,43 @@
+Xiaoyi Bot (小易 Bot)
+Copyright 2026 Xiaoyi Bot
+
+The original code and documentation are licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+Tesseract OCR language data
+The eng, chi_sim and chi_tra models in assets/ocr/ are from tessdata_fast
+4.1.0. Their Apache License, Version 2.0 is included in assets/ocr/LICENSE.
+https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0
+
+Playwright Chromium seccomp profile
+The source distribution includes the profile from Playwright v1.64.1 in
+deploy/chromium-seccomp.json. See deploy/PLAYWRIGHT-LICENSE. The upstream
+Playwright notice follows.
+
+Playwright
+Copyright (c) Microsoft Corporation
+
+This software contains code derived from the Puppeteer project (https://github.com/puppeteer/puppeteer),
+available under the Apache 2.0 license (https://github.com/puppeteer/puppeteer/blob/master/LICENSE).
+
+Third-party text in the source repository
+The article text in test/fixtures/web/multi-parser-output.html is from
+“广州十三行” by Chinese Wikipedia contributors, revision 94659821. Its
+public CAPTCHA site key was removed for this test. Article text is
+available under CC BY-SA 4.0. Individual media carry their own notices.
+https://zh.wikipedia.org/w/index.php?oldid=94659821
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The research-r34.json and research-r35.json fixtures in test/fixtures/
+contain excerpts from Chinese Wikipedia and Chinese Wikisource. Each
+Wikimedia excerpt records its article URL (message.source.url), which
+identifies the corresponding work and its contributors. Modern Wikimedia
+text and editorial contributions are available under CC BY-SA 4.0 unless
+otherwise specified on the source page. The older works transcribed by
+Wikisource retain their underlying copyright or public-domain status.
+The excerpts were extracted as plain text for offline testing.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The example pages at .test addresses and their replacement quotations
+in these two fixtures were written for Xiaoyi Bot. They are distributed
+under the Apache License, Version 2.0, and describe fictional exercises.

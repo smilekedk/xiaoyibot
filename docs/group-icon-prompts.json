@@ -1,0 +1,36 @@
+{
+  "generator": "Built-in image_gen.imagegen",
+  "transparent_background": true,
+  "assets": [
+    {
+      "id": "team",
+      "path": "public/group-icons/team-v1.png",
+      "prompt": "Use case: logo-brand. Asset type: finished square group avatar icon for a desktop collaboration app. Generate ONE icon, not an icon sheet. Team collaboration: three interlocking rounded diamond tiles, balanced geometric teamwork symbol, cobalt blue and periwinkle with pale blue badge. All icons in this family use the same simple, flat illustrated style: a rounded-square pastel badge, very bold clean geometric shapes, no tiny ornament, centered symbol, subtle depth only, crisp silhouette readable at 40px. The badge occupies 86% of the square canvas with equal padding. Square 1024x1024 composition. Transparent pixels outside the badge. No letters, text, logos, labels, robot, eyes, faces or mascots. This is a group icon that must look different from individual colorful robot avatars. Produce the actual asset, no mockup, no border around the full canvas."
+    },
+    {
+      "id": "website",
+      "path": "public/group-icons/website-v1.png",
+      "prompt": "Use case: logo-brand. Asset type: finished square group avatar icon for a desktop collaboration app. Generate ONE icon, not an icon sheet. Website operations: one simplified globe with bold meridians, small browser-window corner accent, emerald green and teal with pale mint badge. All icons in this family use the same simple, flat illustrated style: a rounded-square pastel badge, very bold clean geometric shapes, no tiny ornament, centered symbol, subtle depth only, crisp silhouette readable at 40px. The badge occupies 86% of the square canvas with equal padding. Square 1024x1024 composition. Transparent pixels outside the badge. No letters, text, logos, labels, robot, eyes, faces or mascots. This is a group icon that must look different from individual colorful robot avatars. Produce the actual asset, no mockup, no border around the full canvas."
+    },
+    {
+      "id": "writing",
+      "path": "public/group-icons/writing-v1.png",
+      "prompt": "Use case: logo-brand. Asset type: finished square group avatar icon for a desktop collaboration app. Generate ONE icon, not an icon sheet. Writing and editorial: one open book with two clean page shapes and a small diagonal fountain pen, deep blue and turquoise with pale aqua badge. All icons in this family use the same simple, flat illustrated style: a rounded-square pastel badge, very bold clean geometric shapes, no tiny ornament, centered symbol, subtle depth only, crisp silhouette readable at 40px. The badge occupies 86% of the square canvas with equal padding. Square 1024x1024 composition. Transparent pixels outside the badge. No letters, text, logos, labels, robot, eyes, faces or mascots. This is a group icon that must look different from individual colorful robot avatars. Produce the actual asset, no mockup, no border around the full canvas."
+    },
+    {
+      "id": "research",
+      "path": "public/group-icons/research-v1.png",
+      "prompt": "Use case: logo-brand. Asset type: finished square group avatar icon for a desktop collaboration app. Generate ONE icon, not an icon sheet. Research and fact-checking: one large magnifying glass over a tiny two-line document, ochre and dark amber with pale apricot badge. All icons in this family use the same simple, flat illustrated style: a rounded-square pastel badge, very bold clean geometric shapes, no tiny ornament, centered symbol, subtle depth only, crisp silhouette readable at 40px. The badge occupies 86% of the square canvas with equal padding. Square 1024x1024 composition. Transparent pixels outside the badge. No letters, text, logos, labels, robot, eyes, faces or mascots. This is a group icon that must look different from individual colorful robot avatars. Produce the actual asset, no mockup, no border around the full canvas."
+    },
+    {
+      "id": "creative",
+      "path": "public/group-icons/creative-v1.png",
+      "prompt": "Use case: logo-brand. Asset type: finished square group avatar icon for a desktop collaboration app. Generate ONE icon, not an icon sheet. Visual creation: one simple landscape picture frame with one mountain and a sun, a small paintbrush crossing the corner, violet and warm pink with pale lavender badge. All icons in this family use the same simple, flat illustrated style: a rounded-square pastel badge, very bold clean geometric shapes, no tiny ornament, centered symbol, subtle depth only, crisp silhouette readable at 40px. The badge occupies 86% of the square canvas with equal padding. Square 1024x1024 composition. Transparent pixels outside the badge. No letters, text, logos, labels, robot, eyes, faces or mascots. This is a group icon that must look different from individual colorful robot avatars. Produce the actual asset, no mockup, no border around the full canvas."
+    },
+    {
+      "id": "automation",
+      "path": "public/group-icons/automation-v1.png",
+      "prompt": "Use case: logo-brand. Asset type: finished square group avatar icon for a desktop collaboration app. Generate ONE icon, not an icon sheet. Automation and workflows: three rounded square nodes connected by a simple bent path with a small lightning bolt, coral red and burnt orange with pale peach badge. All icons in this family use the same simple, flat illustrated style: a rounded-square pastel badge, very bold clean geometric shapes, no tiny ornament, centered symbol, subtle depth only, crisp silhouette readable at 40px. The badge occupies 86% of the square canvas with equal padding. Square 1024x1024 composition. Transparent pixels outside the badge. No letters, text, logos, labels, robot, eyes, faces or mascots. This is a group icon that must look different from individual colorful robot avatars. Produce the actual asset, no mockup, no border around the full canvas."
+    }
+  ]
+}

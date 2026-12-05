@@ -1,0 +1,342 @@
+.activity-panel.bot-details {
+  width: 320px;
+  padding: 0 18px 28px;
+  background: #fafbfa;
+  color: #35443b;
+}
+.bot-details-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0 6px;
+}
+.bot-details-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+.bot-details-heading strong {
+  display: block;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.bot-details-heading small {
+  display: block;
+  font-size: 11px;
+  color: #748077;
+  margin-top: 5px;
+}
+.bot-details .panel-tabs {
+  height: 48px;
+  margin-bottom: 4px;
+  gap: 26px;
+}
+.bot-details .panel-tabs > button {
+  font-size: 13px;
+}
+.detail-section {
+  padding: 18px 0;
+  border-bottom: 1px solid #e7ebe7;
+}
+.detail-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #778178;
+}
+.detail-section-heading h3 {
+  font-size: 13px;
+  margin: 0;
+  font-weight: 550;
+  color: #536157;
+}
+.detail-section-heading small {
+  margin-left: 5px;
+  color: #8a958e;
+}
+.detail-muted,
+.detail-footnote {
+  font-size: 12px;
+  color: #78847c;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+.detail-footnote {
+  font-size: 11px;
+}
+.detail-schedule {
+  background: white;
+  padding: 12px;
+  border: 1px solid #e5eae6;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+.detail-schedule-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.detail-schedule-top > svg {
+  color: #89968b;
+  flex-shrink: 0;
+}
+.detail-schedule-title {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.detail-schedule-title strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.detail-schedule-title small {
+  display: block;
+  color: #77837b;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.bot-details .schedule-toggle {
+  flex-shrink: 0;
+  width: 34px;
+  height: 20px;
+}
+.bot-details .schedule-toggle span {
+  width: 14px;
+  height: 14px;
+}
+.bot-details .schedule-toggle[aria-checked="true"] span {
+  transform: translateX(14px);
+}
+.detail-schedule-meta {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #7c877e;
+  margin: 10px 0 0 26px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.detail-row-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 9px;
+}
+.detail-row-actions button {
+  background: none;
+  border: 0;
+  font-size: 11px;
+  color: #62806c;
+  padding: 3px 0;
+}
+.detail-link {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  color: #486b55;
+  background: none;
+  border: none;
+  padding: 9px 0;
+}
+.detail-link > svg:last-child {
+  margin-left: auto;
+}
+.detail-computer {
+  background: white;
+  border: 1px solid #e5eae6;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 12px;
+}
+.detail-computer p {
+  margin: 8px 0;
+  color: #738278;
+}
+.detail-computer code {
+  display: block;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  background: #f4f6f4;
+  padding: 7px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.detail-computer span,
+.detail-computer small {
+  display: block;
+  margin: 8px 0;
+  color: #7b877f;
+  line-height: 1.6;
+  font-size: 11px;
+}
+.detail-connection {
+  font-size: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0ed;
+}
+.detail-connection strong {
+  display: block;
+  margin-bottom: 5px;
+}
+.detail-connection small {
+  display: block;
+  font-size: 10px;
+  color: #8a938e;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.detail-connection strong small {
+  display: inline;
+  font-weight: normal;
+  margin-left: 6px;
+}
+.detail-connection span {
+  color: #7c887f;
+  font-size: 11px;
+}
+.bot-details .detail-error {
+  color: #aa513e;
+  line-height: 1.6;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.detail-delete {
+  padding: 12px;
+  background: #fff7ef;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.detail-delete button,
+.detail-library button:not(.detail-link) {
+  border: 1px solid #dfe6e0;
+  background: #fff;
+  border-radius: 7px;
+  padding: 6px 9px;
+  color: #4c7058;
+  font-size: 11px;
+  margin-right: 5px;
+}
+.bot-details button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.detail-library {
+  padding-top: 16px;
+  font-size: 12px;
+}
+.detail-library > label {
+  display: block;
+  margin-bottom: 12px;
+  color: #6b7a70;
+}
+.detail-library select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  min-width: 0;
+  font-size: 12px;
+  padding: 9px;
+  border: 1px solid #dfe6e0;
+  border-radius: 8px;
+  background: white;
+}
+.detail-search {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.detail-search input {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #dfe6e0;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.detail-library-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #e5eae6;
+  overflow-wrap: anywhere;
+}
+.detail-library-item > a {
+  display: flex;
+  gap: 8px;
+  text-decoration: none;
+  color: #3d6550;
+}
+.detail-library-item > a svg {
+  flex-shrink: 0;
+}
+.detail-library-item small {
+  display: block;
+  font-size: 11px;
+  color: #829086;
+  margin: 6px 0;
+  line-height: 1.6;
+}
+.detail-library-item p {
+  line-height: 1.7;
+  white-space: pre-wrap;
+  margin: 8px 0;
+  color: #68796d;
+}
+.detail-library-content pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  line-height: 1.7;
+  max-height: 480px;
+  overflow: auto;
+}
+.bot-library.compact {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.bot-library.compact h2 {
+  font-size: 14px;
+}
+.bot-library.compact form {
+  flex-wrap: wrap;
+}
+.bot-library.compact input {
+  width: 100%;
+  font-size: 12px;
+}
+.bot-library.compact .bot-library-list article {
+  display: block;
+}
+.bot-library.compact .bot-library-list button {
+  margin-top: 7px;
+}
+.bot-library.compact .bot-library-list strong {
+  white-space: normal;
+}
+.bot-details .task-card {
+  padding: 13px;
+  margin-bottom: 8px;
+}
+@media (max-width: 1150px) {
+  .activity-panel.bot-details {
+    display: block;
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 24;
+    width: min(350px, 95vw);
+    box-shadow: -12px 0 40px #23342b1c;
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "name": "xiaoyi-bot",
+  "version": "0.1.97",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "小易 Bot — 本地多智能体工作台",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "server": "node server/index.mjs",
+    "server:cloud": "node scripts/cloud-server.mjs",
+    "cloud:init": "node scripts/cloud-init.mjs",
+    "pack:cloud": "node scripts/package-cloud.mjs",
+    "test:cloud:desktop": "node scripts/cloud-desktop-smoke.mjs",
+    "test:desktop:observations": "node scripts/desktop-observation-smoke.mjs",
+    "build": "vite build",
+    "start": "electron .",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "test:ui": "node scripts/ui-smoke.mjs",
+    "test:approval:ui": "node scripts/approval-ui-smoke.mjs",
+    "test:task-flow:ui": "node scripts/task-flow-ui-smoke.mjs",
+    "test:output-recovery:ui": "node scripts/output-recovery-ui-smoke.mjs",
+    "test:progress:ui": "node scripts/progress-panel-ui-smoke.mjs",
+    "test:read-loop:ui": "node scripts/read-loop-ui-smoke.mjs",
+    "test:browser:ui": "node scripts/browser-panel-ui-smoke.mjs",
+    "test:websites:ui": "node scripts/websites-ui-smoke.mjs",
+    "check": "node scripts/check.mjs",
+    "prepack": "npm run icons",
+    "pack": "npm run build && electron-builder --dir --publish never",
+    "predist:win": "npm run icons",
+    "dist:win": "npm run build && electron-builder --win nsis --publish never",
+    "format": "prettier --write src server shared desktop scripts test vite.config.mjs package.json",
+    "test:desktop": "node scripts/desktop-smoke.mjs",
+    "test:lifecycle": "node scripts/lifecycle-smoke.mjs",
+    "test:workspace": "node scripts/workspace-desktop-smoke.mjs",
+    "test:credentials": "node scripts/credential-ui-smoke.mjs",
+    "test:attachments": "node scripts/attachment-ui-smoke.mjs",
+    "test:documents": "node scripts/document-ui-smoke.mjs",
+    "test:media": "node scripts/media-ui-smoke.mjs",
+    "test:agents": "node scripts/agents-ui-smoke.mjs",
+    "test:agents:desktop": "node scripts/agents-desktop-smoke.mjs",
+    "test:agent-models": "node scripts/agent-models-desktop-smoke.mjs",
+    "icons": "node scripts/icons.mjs",
+    "test:context:desktop": "node scripts/context-desktop-smoke.mjs",
+    "test:sidebar": "node scripts/sidebar-ui-smoke.mjs",
+    "test:collaboration": "node --test test/collaboration.test.mjs",
+    "test:collaboration:desktop": "node scripts/collaboration-desktop-smoke.mjs",
+    "test:collaboration:ui": "node scripts/chat-collaboration-ui-smoke.mjs",
+    "test:isolation": "node --test test/task-isolation.test.mjs",
+    "test:groups": "node --test test/group-chat.test.mjs",
+    "test:groups:ui": "node scripts/group-chat-ui-smoke.mjs",
+    "test:attachments:drag": "node scripts/drag-attachments-ui-smoke.mjs",
+    "test:library:ui": "node scripts/bot-library-ui-smoke.mjs",
+    "test:panel:ui": "node scripts/bot-panel-ui-smoke.mjs",
+    "test:welcome:ui": "node scripts/bot-welcome-ui-smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@napi-rs/canvas": "^1.0.13",
+    "ajv": "^8.17.1",
+    "exceljs": "^4.4.0",
+    "linkedom": "0.18.14",
+    "lucide-react": "^0.577.0",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.4.299",
+    "playwright": "^1.58.0",
+    "proper-lockfile": "^4.1.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "saxes": "^6.0.0",
+    "tesseract.js": "^7.0.0",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.12",
+    "prettier": "^3.9.10",
+    "vite": "^7.3.0"
+  },
+  "build": {
+    "appId": "com.xiaoyi.bot",
+    "productName": "小易 Bot",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "server/**/*",
+      "shared/**/*",
+      "assets/ocr/**/*",
+      "package.json",
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "docs/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/playwright*/**/*",
+      "server/desktop.ps1"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "desktop/icon.ico"
+    },
+    "nsis": {
+      "installerIcon": "desktop/icon.ico",
+      "uninstallerIcon": "desktop/icon.ico",
+      "installerHeaderIcon": "desktop/icon.ico",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  },
+  "productName": "小易 Bot",
+  "author": "Xiaoyi Bot"
+}

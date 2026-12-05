@@ -1,0 +1,32 @@
+.maintenance-form {
+  display: grid;
+  gap: 16px;
+}
+.maintenance-form p {
+  margin: 0;
+  line-height: 1.7;
+}
+.maintenance-form label {
+  display: grid;
+  gap: 8px;
+}
+.maintenance-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 14px 16px;
+  background: #f4f5f2;
+  border-radius: 12px;
+}
+.maintenance-summary strong {
+  margin-left: 8px;
+}
+.maintenance-link {
+  color: #a1413a;
+  margin-right: auto;
+}
+.task-cleanup {
+  display: flex;
+  justify-content: flex-end;
+  margin: -10px 0 18px;
+}

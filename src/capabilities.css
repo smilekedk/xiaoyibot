@@ -1,0 +1,146 @@
+.bot-capabilities {
+  border: 1px solid #e6e9e6;
+  border-radius: 12px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.bot-capabilities h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.bot-capabilities h4 {
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+.bot-capabilities .check-label {
+  padding: 5px 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.bot-capabilities small {
+  color: #929a93;
+  font-size: 11px;
+  margin-left: auto;
+}
+.mcp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.usage-page h1 {
+  font-size: 26px;
+  margin: 0 0 14px;
+}
+.usage-page > p {
+  color: #79827c;
+}
+.usage-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 28px 0;
+}
+.usage-filters label {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+.usage-totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.usage-totals > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: #f5f6f5;
+  border-radius: 12px;
+}
+.usage-totals strong {
+  font-size: 23px;
+}
+.usage-chart {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  overflow-x: auto;
+  padding: 24px 0 8px;
+  min-height: 200px;
+}
+.usage-chart > div {
+  min-width: 35px;
+  flex: 1;
+  text-align: center;
+}
+.usage-stack {
+  height: 150px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+  justify-content: start;
+}
+.usage-stack span {
+  display: block;
+  border-radius: 2px;
+}
+.usage-chart small {
+  font-size: 10px;
+  color: #929a93;
+}
+.usage-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin: 12px 0 30px;
+}
+.usage-legend i {
+  display: inline-block;
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.usage-table {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+.usage-table h2 {
+  font-size: 17px;
+}
+.usage-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.usage-table th,
+.usage-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eceeec;
+  text-align: right;
+}
+.usage-table th:first-child,
+.usage-table td:first-child {
+  text-align: left;
+}
+.usage-table td small {
+  display: block;
+  color: #9aa39d;
+}
+.task-activity small {
+  font-size: inherit;
+  color: #929a93;
+}
+@media (max-width: 650px) {
+  .usage-totals {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mcp-actions {
+    margin-top: 12px;
+  }
+}

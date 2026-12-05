@@ -1,0 +1,65 @@
+.group-art {
+  background: transparent;
+  border: 0;
+}
+.group-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.group-icon-editor {
+  margin: 0 0 20px;
+}
+.group-icon-current {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.group-icon-current strong,
+.group-icon-current small {
+  display: block;
+}
+.group-icon-current small {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #7c837d;
+}
+.group-icon-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.group-icon-options button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #e3e7e1;
+  border-radius: 14px;
+  background: #fff;
+  padding: 8px;
+  color: #4b554e;
+  cursor: pointer;
+  font-size: 12px;
+}
+.group-icon-options button:hover {
+  background: #f4f7f2;
+}
+.group-icon-options button.chosen {
+  border-color: #64917a;
+  box-shadow: 0 0 0 1px #64917a;
+  background: #f3f8f4;
+}
+.group-icon-options button:focus-visible {
+  outline: 2px solid #43735a;
+  outline-offset: 3px;
+}
+.group-icon-check {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  color: #43735a;
+}
