@@ -569,15 +569,18 @@ export async function serve(
           );
         if (endpoint === "/api/websites" && method === "POST")
           return send(200, runtime.websites.save(body));
+        const modelConnection = endpoint.match(
+          /^\/api\/model-connections(?:\/([\w-]+))?$/,
+        );
         if (
-          /^\/api\/model-connections(?:\/[\w-]+)?$/.test(endpoint) &&
-          method === "POST"
+          modelConnection &&
+          (method === "POST" || (method === "DELETE" && modelConnection[1]))
         ) {
-          const key = endpoint.split("/")[3];
-          const result = runtime.modelConnections.saveConnection(
-            body,
-            key || null,
-          );
+          const key = modelConnection[1];
+          const result =
+            method === "DELETE"
+              ? runtime.modelConnections.removeConnection(key)
+              : runtime.modelConnections.saveConnection(body, key);
           runtime.changed();
           return send(200, result);
         }

@@ -8,6 +8,21 @@ export const MODEL_CAPABILITIES = {
   research: "资料研究",
 };
 export const COMPLEXITIES = ["未评估", "轻量", "常规", "复杂"];
+
+export function replacementModel(models, bot) {
+  const available = models.filter(
+    (model) => model.available && model.connectionId !== bot.modelConnectionId,
+  );
+  const visual = bot.vision ? available.filter((model) => model.vision) : [];
+  const choices = visual.length ? visual : available;
+  return (
+    choices.find((m) => m.provider === bot.provider && m.model === bot.model) ||
+    choices.find((m) => m.model === bot.model) ||
+    choices.find((m) => m.provider === bot.provider) ||
+    choices[0]
+  );
+}
+
 export function capabilitySettings(input, existing = {}) {
   const capabilities = input.capabilities ?? existing.capabilities ?? [];
   const maxComplexity = input.maxComplexity ?? existing.maxComplexity ?? 0;

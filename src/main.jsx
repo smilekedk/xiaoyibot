@@ -579,9 +579,9 @@ function App() {
     const request = pending.find((a) => !deferredCredentials.includes(a.id));
     if (request) setModal({ type: "credential", id: request.id });
   }, [state, modal, taskDetail, deferredCredentials]);
-  const mutate = async (endpoint, body, success) => {
+  const mutate = async (endpoint, body, success, method) => {
     try {
-      const result = await api(endpoint, body);
+      const result = await api(endpoint, body, method);
       await reload();
       if (success) notify(success);
       return result;
@@ -2575,6 +2575,8 @@ function BotForm({ value, initial, state, onClose, onSave, onDelete }) {
   );
   const outputSpecification = modelOutput(form);
   const [routingTouched, setRoutingTouched] = useState(false);
+  const waitingForModel =
+    value?.modelConnectionId === "" && value.model === "" && !routingTouched;
   const [presetId, setPresetId] = useState(
     value ? matchingPreset(value)?.id || "custom" : initialPreset.id,
   );
@@ -2612,7 +2614,11 @@ function BotForm({ value, initial, state, onClose, onSave, onDelete }) {
         modelRouting,
         ...settings
       } = form;
-      if (modelRouting === "fixed" && (!modelConnectionId || !model))
+      if (
+        modelRouting === "fixed" &&
+        (!modelConnectionId || !model) &&
+        !waitingForModel
+      )
         throw new Error(
           "请先在设置与连接的共享模型库接入模型，再选择固定模型。",
         );
@@ -2838,7 +2844,7 @@ function BotForm({ value, initial, state, onClose, onSave, onDelete }) {
           <>
             <Field label="固定使用的共享模型">
               <select
-                required
+                required={!waitingForModel}
                 value={
                   models.find(
                     (m) =>
@@ -2870,7 +2876,7 @@ function BotForm({ value, initial, state, onClose, onSave, onDelete }) {
                 }}
               >
                 <option value="" disabled>
-                  请选择已接入的模型
+                  {waitingForModel ? "等待接入可用模型" : "请选择已接入的模型"}
                 </option>
                 {models.map((m) => (
                   <option key={m.id} value={m.id}>

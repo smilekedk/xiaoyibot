@@ -3,11 +3,18 @@ import { createHash } from "node:crypto";
 import { canReuseDeepSeekKey } from "./web-services.mjs";
 import { validateReasoning } from "../shared/model-options.mjs";
 import { outputMode } from "../shared/output-limits.mjs";
-import { capabilitySettings } from "../shared/model-capabilities.mjs";
+import {
+  capabilitySettings,
+  replacementModel,
+} from "../shared/model-capabilities.mjs";
 import { PROVIDERS } from "./model.mjs";
 
 const loopback = (url) =>
   ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+
+// An explicitly detached Bot must survive startup without migrating its old API back.
+const isUnbound = (bot) =>
+  bot?.modelConnectionId === "" && bot.model === "" && !bot.baseUrl;
 
 export const modelKeyId = (bot) =>
   bot.modelConnectionId
@@ -181,7 +188,10 @@ export class ModelConnections {
       nextOffset: next < available.length ? next : null,
     };
   }
-  saveAgentModel(input, { createOnly = false, editOnly = false } = {}) {
+  saveAgentModel(input, options = {}) {
+    if (!this.store.db.isTransaction)
+      return this.store.transaction(() => this.saveAgentModel(input, options));
+    const { createOnly = false, editOnly = false } = options;
     if (
       typeof input.connectionId !== "string" ||
       !this.store.get("modelConnections", input.connectionId)
@@ -228,9 +238,14 @@ export class ModelConnections {
       vision: input.vision ?? existing?.vision ?? false,
       updatedAt: now(),
     });
+    this.rebindBots();
     return this.agentCatalog().find((p) => p.id === key);
   }
   saveConnection(input, connectionId = null) {
+    if (!this.store.db.isTransaction)
+      return this.store.transaction(() =>
+        this.saveConnection(input, connectionId),
+      );
     const previous = connectionId
       ? this.store.get("modelConnections", connectionId)
       : null;
@@ -320,18 +335,58 @@ export class ModelConnections {
     if (!previous && !loopback(url) && !key)
       throw new Error("请填写这个服务商的 API Key。");
     const changedKey = Boolean(key || input.clearKey);
-    this.store.transaction(() => {
-      this.store.put("modelConnections", connection);
-      if (!previous)
-        this.saveAgentModel({
-          ...input.profile,
-          id: undefined,
-          connectionId: connection.id,
-          model: connection.defaultModel,
-        });
-      if (changedKey) this.vault.set(keyId, key || "");
-    });
+    this.store.put("modelConnections", connection);
+    if (changedKey) this.vault.set(keyId, key || "");
+    if (!previous)
+      this.saveAgentModel({
+        ...input.profile,
+        id: undefined,
+        connectionId: connection.id,
+        model: connection.defaultModel,
+      });
+    else if (key) this.rebindBots();
     return this.publicList().find((c) => c.id === connection.id);
+  }
+  rebindBots(bots = this.store.all("bots").filter(isUnbound)) {
+    const candidates = bots.length ? this.agentCandidates() : [];
+    let rebound = 0;
+    for (const bot of bots) {
+      const next = replacementModel(candidates, bot);
+      if (!next && isUnbound(bot)) continue;
+      const binding = {
+        modelConnectionId: next?.connectionId || "",
+        provider: next?.provider || "",
+        baseUrl: next?.config.baseUrl || "",
+        model: next?.model || "",
+        reasoningEffort: next?.reasoningEffort || "default",
+        reasoningProtocol: next?.reasoningProtocol || "auto",
+        extraBody: {},
+        temperature: undefined,
+        outputMode: "model",
+        maxOutputTokens: null,
+      };
+      if (next) {
+        rebound++;
+        if (bot.vision && !next.vision) binding.vision = false;
+      }
+      if (bot.webKeySource === "model" && !canReuseDeepSeekKey(binding))
+        binding.webKeySource = "separate";
+      this.store.patch("bots", bot.id, binding);
+    }
+    return { rebound, unbound: bots.length - rebound };
+  }
+  removeConnection(connectionId) {
+    return this.store.transaction(() => {
+      const bots = this.store
+        .all("bots")
+        .filter((b) => b.modelConnectionId === connectionId);
+      this.store.delete("modelConnections", connectionId);
+      for (const profile of this.store.all("agentModelProfiles"))
+        if (profile.connectionId === connectionId)
+          this.store.delete("agentModelProfiles", profile.id);
+      this.vault.set(`model:${connectionId}`, "");
+      return this.rebindBots(bots);
+    });
   }
   enableLegacyAuto() {
     const bots = this.store
@@ -345,7 +400,7 @@ export class ModelConnections {
   }
   migrate() {
     for (const bot of this.store.all("bots")) {
-      if (bot.modelConnectionId) continue;
+      if (bot.modelConnectionId || isUnbound(bot)) continue;
       const connectionId = `legacy_${bot.id}`;
       const key = this.vault.get(bot.id);
       this.store.transaction(() => {
@@ -370,6 +425,18 @@ export class ModelConnections {
     const apiChanged = ["apiKey", "baseUrl", "provider", "clearKey"].some(
       (key) => input[key] !== undefined && input[key] !== "",
     );
+    if (
+      !apiChanged &&
+      ((!explicit && isUnbound(existing)) || isUnbound(input))
+    ) {
+      Object.assign(bot, {
+        modelConnectionId: "",
+        provider: "",
+        baseUrl: "",
+        model: "",
+      });
+      return { editing: false };
+    }
     let connectionId = explicit
       ? input.modelConnectionId
       : existing?.modelConnectionId;
@@ -446,7 +513,7 @@ export class ModelConnections {
     bot.modelConnectionId = profile.id;
     bot.provider = profile.provider;
     bot.baseUrl = profile.baseUrl;
-    if (!existing && input.model === undefined)
+    if ((!existing || isUnbound(existing)) && input.model === undefined)
       bot.model = profile.defaultModel;
     return {
       profile,
@@ -468,6 +535,7 @@ export class ModelConnections {
             });
       }
       this.store.put("bots", bot);
+      if (editing) this.rebindBots();
     };
     if (transaction) this.store.transaction(write);
     else write();

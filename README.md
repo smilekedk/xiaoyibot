@@ -6,13 +6,13 @@
 
 ## Windows 下载与安装
 
-**[下载小易 Bot 0.1.97 安装包（Windows x64）](https://github.com/smilekedk/xiaoyibot/releases/download/v0.1.97/Xiaoyi-Bot-Setup-0.1.97-x64.exe)** · [查看发行说明和全部附件](https://github.com/smilekedk/xiaoyibot/releases/tag/v0.1.97)
+**[下载小易 Bot 0.1.98 安装包（Windows x64）](https://github.com/smilekedk/xiaoyibot/releases/download/v0.1.98/Xiaoyi-Bot-Setup-0.1.98-x64.exe)** · [查看发行说明和全部附件](https://github.com/smilekedk/xiaoyibot/releases/tag/v0.1.98)
 
-1. 在 64 位 Intel 或 AMD 的 Windows 10 / 11 电脑上下载上面的 `.exe`。如果从发行页进入，请在 **Assets** 中选 `Xiaoyi-Bot-Setup-0.1.97-x64.exe`。安装包已包含运行环境，无需安装 Node.js。
-2. 此版本未做 Windows 代码签名，系统可能显示“未知发布者”。可先在下载文件夹打开 PowerShell，运行下面的命令，将输出的 `Hash` 与同一发行页的 [SHA256SUMS.txt](https://github.com/smilekedk/xiaoyibot/releases/download/v0.1.97/SHA256SUMS.txt) 对照。
+1. 在 64 位 Intel 或 AMD 的 Windows 10 / 11 电脑上下载上面的 `.exe`。如果从发行页进入，请在 **Assets** 中选 `Xiaoyi-Bot-Setup-0.1.98-x64.exe`。安装包已包含运行环境，无需安装 Node.js。
+2. 此版本未做 Windows 代码签名，系统可能显示“未知发布者”。可先在下载文件夹打开 PowerShell，运行下面的命令，将输出的 `Hash` 与同一发行页的 [SHA256SUMS.txt](https://github.com/smilekedk/xiaoyibot/releases/download/v0.1.98/SHA256SUMS.txt) 对照。
 
    ```powershell
-   Get-FileHash .\Xiaoyi-Bot-Setup-0.1.97-x64.exe -Algorithm SHA256
+   Get-FileHash .\Xiaoyi-Bot-Setup-0.1.98-x64.exe -Algorithm SHA256
    ```
 
 3. 双击安装包，按向导选择安装位置并完成安装，然后从开始菜单或桌面打开 **小易 Bot**。
@@ -26,6 +26,12 @@
 5. 回到工作台，选择已有 Bot。若尚未创建，点击 **创建第一个 Bot**，取名后点击 **保存 Bot**。按提示为它选择一个可写的独立工作目录，点击 **保存工作目录**，即可发一条消息试用。若要指定模型，在 **Bot 设置 → 选模方式** 选择 **固定使用一个共享模型**，选中刚接入的模型后点击 **保存 Bot**。
 
 桌面本地模式会在本机加密保存密钥。请只在应用的 **API Key** 字段填写密钥，避免将它发到聊天、GitHub Issue 或截图中。
+
+### 删除模型 API
+
+在 **设置与连接 → 共享模型库** 找到要移除的 API，点击 **删除连接**。确认框会列出直接绑定它的 Bot 及各自的替代模型。点击 **确认删除** 会一并移除该连接的模型配置和执行器保存的密钥。要吊销服务商签发的密钥，请到服务商控制台操作。
+
+换绑从下一次模型请求生效。程序优先选择相同模型 ID，其次选择同一服务商，再从其他可用连接中选择。启用视觉的 Bot 优先匹配视觉模型，仅剩文本模型时会关闭视觉输入。没有可用模型时，Bot 会等待，接入或启用可用模型后自动绑定。固定选模和按任务自动选模的设置都会保留。
 
 ## 版本记录
 

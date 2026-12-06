@@ -1038,6 +1038,21 @@ summary {
 }
 .model-library-connection > .setting-row:first-child {
   border-top: none;
+  overflow-wrap: anywhere;
+}
+.model-library-connection .button.danger {
+  color: #993e32;
+}
+.model-connection-removal {
+  overflow-wrap: anywhere;
+}
+.model-connection-removal .button.danger {
+  color: #fff;
+  border-color: transparent;
+  background: #a13d30;
+}
+.model-connection-removal .button.danger:hover {
+  background: #873127;
 }
 .model-library-connection .agent-model-row {
   padding-left: 26px;

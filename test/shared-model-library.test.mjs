@@ -17,6 +17,201 @@ function connection(name, model, profile = {}) {
   };
 }
 
+test("deleting a connection rebinds only its Bots, using an enabled model and its own credentials", async (t) => {
+  const f = controlFixture(t);
+  const library = f.runtime.modelConnections;
+  const primary = library.saveConnection({
+    ...connection("primary", "writer", { vision: true }),
+    provider: "deepseek",
+    baseUrl: "https://api.deepseek.com/v1",
+  });
+  library.saveAgentModel({ connectionId: primary.id, model: "retired" });
+  library.saveConnection(connection("disabled", "writer", { enabled: false }));
+  const keyless = library.saveConnection(connection("empty", "writer"));
+  library.saveConnection({ name: keyless.name, clearKey: true }, keyless.id);
+  const other = library.saveConnection(connection("first-usable", "other"));
+  const replacement = library.saveConnection(connection("matching", "default"));
+  library.saveAgentModel({ connectionId: replacement.id, model: "writer" });
+  const fixed = f.runtime.saveBot({
+    name: "固定",
+    modelConnectionId: primary.id,
+    modelRouting: "fixed",
+    webProvider: "deepseek",
+    webKeySource: "model",
+    extraBody: { oldOnly: true },
+  });
+  const automatic = f.runtime.saveBot({
+    name: "自动",
+    modelConnectionId: primary.id,
+    vision: true,
+  });
+  const unaffected = f.runtime.saveBot({
+    name: "其他",
+    modelConnectionId: other.id,
+  });
+  const before = f.store.get("bots", unaffected.id);
+  const task = f.runtime.enqueue({ botId: automatic.id, goal: "平常的任务" });
+  f.runtime.modelRouting.resolve(task, f.runtime.getBot(automatic.id));
+
+  assert.deepEqual(library.removeConnection(primary.id), {
+    rebound: 2,
+    unbound: 0,
+  });
+  assert.equal(f.vault.has(`model:${primary.id}`), false);
+  assert(!library.publicList().some((c) => c.id === primary.id));
+  assert(
+    !f.store
+      .all("agentModelProfiles")
+      .some((p) => p.connectionId === primary.id),
+  );
+  assert(!library.agentCatalog().some((p) => p.connectionId === primary.id));
+  assert.deepEqual(f.store.get("bots", unaffected.id), before);
+  assert.deepEqual(library.removeConnection(primary.id), {
+    rebound: 0,
+    unbound: 0,
+  });
+  await f.restart();
+  for (const bot of [fixed, automatic]) {
+    const current = f.runtime.getBot(bot.id);
+    assert.equal(current.modelConnectionId, replacement.id);
+    assert.equal(current.provider, "custom");
+    assert.equal(current.baseUrl, replacement.baseUrl);
+    assert.equal(current.model, "writer");
+    assert.equal(current.modelRouting, bot.modelRouting);
+    assert.equal(f.vault.get(modelKeyId(current)), "fixture-key-matching");
+  }
+  assert.equal(f.runtime.getBot(fixed.id).webKeySource, "separate");
+  assert.deepEqual(f.runtime.getBot(fixed.id).extraBody, {});
+  assert.equal(f.runtime.getBot(automatic.id).vision, false);
+  const routed = f.runtime.modelRouting.resolve(
+    task,
+    f.runtime.getBot(automatic.id),
+  );
+  assert.equal(routed.modelConnectionId, replacement.id);
+});
+
+test("the last API stays deleted after restart and ordinary Bot edits, and a newly available API restores the binding", async (t) => {
+  const f = controlFixture(t);
+  const library = f.runtime.modelConnections;
+  const last = library.saveConnection(connection("last", "only"));
+  const bot = f.runtime.saveBot({
+    id: f.bot.id,
+    modelConnectionId: last.id,
+    model: "only",
+    modelRouting: "fixed",
+  });
+  assert.deepEqual(library.removeConnection(last.id), {
+    rebound: 0,
+    unbound: 1,
+  });
+  await f.restart();
+  const models = f.runtime.modelConnections;
+  const waiting = f.runtime.saveBot({ id: bot.id, name: "等待新连接" });
+  assert.equal(waiting.modelConnectionId, "");
+  assert.equal(waiting.model, "");
+  assert.equal(waiting.baseUrl, "");
+  assert.equal(waiting.modelRouting, "fixed");
+  assert(
+    !models
+      .publicList()
+      .some((c) => c.id === last.id || c.id === `legacy_${bot.id}`),
+  );
+  await assert.rejects(complete(waiting, [], [], ""), /共享模型库/);
+  const local = models.saveConnection({
+    name: "本机",
+    provider: "custom",
+    baseUrl: "http://127.0.0.1:9090/v1",
+    model: "local-model",
+    profile: { enabled: false },
+  });
+  assert.equal(f.runtime.getBot(bot.id).modelConnectionId, "");
+  models.saveAgentModel({
+    connectionId: local.id,
+    model: local.defaultModel,
+    enabled: true,
+  });
+  assert.equal(f.runtime.getBot(bot.id).modelConnectionId, local.id);
+  assert.equal(f.runtime.getBot(bot.id).model, local.defaultModel);
+  models.removeConnection(local.id);
+  const restored = models.saveConnection(connection("restored", "online"));
+  assert.equal(f.runtime.getBot(bot.id).modelConnectionId, restored.id);
+  assert.equal(f.runtime.getBot(bot.id).modelRouting, "fixed");
+});
+
+test("a failed deletion rolls the API, model profiles, Bot bindings and vault back together", (t) => {
+  const f = controlFixture(t);
+  const lib = f.runtime.modelConnections;
+  const a = lib.saveConnection(connection("atomic", "original"));
+  lib.saveConnection(connection("fallback", "replacement"));
+  const bot = f.runtime.saveBot({ name: "rollback", modelConnectionId: a.id });
+  t.mock.method(f.vault, "prepareCommit", () => {
+    throw new Error("fixture commit failure");
+  });
+  assert.throws(() => lib.removeConnection(a.id), /fixture commit failure/);
+  assert(lib.agentCatalog().some((p) => p.connectionId === a.id));
+  assert(
+    f.store.all("agentModelProfiles").some((p) => p.connectionId === a.id),
+  );
+  assert.equal(f.runtime.getBot(bot.id).modelConnectionId, a.id);
+  assert.equal(f.vault.get(modelKeyId(bot)), "fixture-key-atomic");
+});
+
+test("HTTP deletion switches the next Bot request to the replacement endpoint, model and key", async (t) => {
+  const f = controlFixture(t);
+  const calls = [];
+  const provider = http.createServer(async (request, response) => {
+    const chunks = [];
+    for await (const chunk of request) chunks.push(chunk);
+    calls.push([
+      request.url,
+      JSON.parse(Buffer.concat(chunks)).model,
+      request.headers.authorization,
+    ]);
+    response.end(
+      JSON.stringify({
+        choices: [{ message: { role: "assistant", content: "连接成功" } }],
+      }),
+    );
+  });
+  await new Promise((resolve) => provider.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => provider.close(resolve)));
+  const base = `http://127.0.0.1:${provider.address().port}`;
+  const library = f.runtime.modelConnections;
+  const a = library.saveConnection({
+    ...connection("a", "old"),
+    baseUrl: base + "/a",
+  });
+  library.saveConnection({ ...connection("b", "new"), baseUrl: base + "/b" });
+  const bot = f.runtime.saveBot({
+    name: "固定模型",
+    modelRouting: "fixed",
+    modelConnectionId: a.id,
+  });
+  const server = await serve(f.runtime, { port: 0 });
+  t.after(() => server.close());
+  const headers = {
+    Authorization: `Bearer ${server.token}`,
+    "Content-Type": "application/json",
+  };
+  const check = () =>
+    fetch(server.url + "/api/model-test", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ botId: bot.id }),
+    });
+  const url = server.url + "/api/model-connections/" + a.id;
+  assert.equal((await fetch(url, { method: "DELETE" })).status, 401);
+  assert.equal((await check()).status, 200);
+  const deleted = await fetch(url, { method: "DELETE", headers });
+  assert.equal(deleted.status, 200);
+  assert.deepEqual(await deleted.json(), { rebound: 1, unbound: 0 });
+  assert.equal((await check()).status, 200);
+  assert.deepEqual(calls, [
+    ["/a/chat/completions", "old", "Bearer fixture-key-a"],
+    ["/b/chat/completions", "new", "Bearer fixture-key-b"],
+  ]);
+});
+
 test("global connection creation, model addition and credential edits are separate, atomic and survive restart", async (t) => {
   const f = controlFixture(t),
     library = f.runtime.modelConnections;

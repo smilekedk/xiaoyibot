@@ -4,6 +4,7 @@ import { ModelReasoning } from "./model-reasoning";
 import {
   MODEL_CAPABILITIES,
   COMPLEXITIES,
+  replacementModel,
 } from "../shared/model-capabilities.mjs";
 
 const titles = {
@@ -69,6 +70,15 @@ export function AgentModelSettings({
   const isNew = form?.mode === "connect";
   const editingConnection = form?.mode === "connection";
   const connectionFields = isNew || editingConnection;
+  const deleting = form?.mode === "delete";
+  const hasReplacement =
+    deleting &&
+    models.some((model) => model.connectionId !== form.id && model.available);
+  const changes = deleting
+    ? state.bots
+        .filter((bot) => bot.modelConnectionId === form.id)
+        .map((bot) => ({ bot, next: replacementModel(models, bot) }))
+    : [];
   const profile = form && {
     purpose: form.purpose,
     enabled: form.enabled,
@@ -121,6 +131,28 @@ export function AgentModelSettings({
           },
           form.mode === "add" ? "已添加共享模型" : "模型能力已更新",
         );
+      setForm(null);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+  const remove = async () => {
+    if (saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      const { rebound, unbound } = await mutate(
+        `model-connections/${form.id}`,
+        undefined,
+        undefined,
+        "DELETE",
+      );
+      const result = [`已删除「${form.name}」`];
+      if (rebound) result.push(`${rebound} 个 Bot 已换绑`);
+      if (unbound) result.push(`${unbound} 个 Bot 等待接入模型`);
+      notify(result.join("，"));
       setForm(null);
     } catch (e) {
       setError(e.message);
@@ -191,9 +223,18 @@ export function AgentModelSettings({
                     : "缺少密钥"}
               </small>
             </div>
-            <Button secondary onClick={() => open("connection", connection)}>
-              编辑连接
-            </Button>
+            <div className="model-library-actions">
+              <Button secondary onClick={() => open("connection", connection)}>
+                编辑连接
+              </Button>
+              <Button
+                secondary
+                danger
+                onClick={() => open("delete", connection)}
+              >
+                删除连接
+              </Button>
+            </div>
           </div>
           {models
             .filter((p) => p.connectionId === connection.id)
@@ -248,7 +289,60 @@ export function AgentModelSettings({
             ))}
         </div>
       ))}
-      {form && (
+      {deleting && (
+        <Modal
+          title="删除 API 连接"
+          className="model-connection-removal"
+          onClose={() => !saving && setForm(null)}
+        >
+          <p>
+            删除「{form.name}」会一并移除该连接下的所有模型和已保存的 API 密钥。
+          </p>
+          {!hasReplacement && (
+            <p>当前没有其他可用模型。接入或启用模型后，Bot 会自动绑定。</p>
+          )}
+          {changes.length > 0 && (
+            <>
+              {hasReplacement && <p>以下 Bot 将从下次请求起使用替代模型。</p>}
+              <ul>
+                {changes.map(({ bot, next }) => (
+                  <li key={bot.id}>
+                    {bot.name} →{" "}
+                    {next
+                      ? `${next.connectionName} · ${next.model}`
+                      : "等待接入可用模型"}
+                    {next && bot.vision && !next.vision && "（切换为文本输入）"}
+                  </li>
+                ))}
+              </ul>
+              {changes.some(
+                ({ bot }) =>
+                  bot.webProvider === "deepseek" &&
+                  bot.webKeySource === "model",
+              ) && (
+                <p className="form-help">
+                  复用模型密钥的 DeepSeek
+                  搜索换到其他服务商后，需要单独配置搜索密钥。
+                </p>
+              )}
+            </>
+          )}
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+          <div className="form-actions">
+            <Button secondary disabled={saving} onClick={() => setForm(null)}>
+              取消
+            </Button>
+            <Button danger disabled={saving} onClick={remove}>
+              {saving ? "删除中…" : "确认删除"}
+            </Button>
+          </div>
+        </Modal>
+      )}
+      {form && !deleting && (
         <Modal
           title={titles[form.mode]}
           subtitle={
